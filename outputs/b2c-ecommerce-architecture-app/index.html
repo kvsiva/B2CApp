@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>B2C E-Commerce Architecture</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Cloud-native reference architecture</p>
+        <h1>B2C E-Commerce Platform</h1>
+      </div>
+      <nav class="view-tabs" aria-label="Architecture views">
+        <button class="tab active" data-view="blueprint" type="button">Blueprint</button>
+        <button class="tab" data-view="services" type="button">Services</button>
+        <button class="tab" data-view="operations" type="button">Operations</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="summary-band" aria-label="Architecture summary">
+        <div class="metric">
+          <span>Client Targets</span>
+          <strong>6</strong>
+        </div>
+        <div class="metric">
+          <span>Business Domains</span>
+          <strong>19</strong>
+        </div>
+        <div class="metric">
+          <span>Data Platforms</span>
+          <strong>5</strong>
+        </div>
+        <div class="metric">
+          <span>Recovery Posture</span>
+          <strong>Multi-Region</strong>
+        </div>
+      </section>
+
+      <section id="blueprint" class="view active" aria-labelledby="blueprint-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Runtime topology</p>
+            <h2 id="blueprint-title">High-Level Architecture</h2>
+          </div>
+          <div class="status-pill">API-first + event-driven</div>
+        </div>
+
+        <div class="architecture-grid">
+          <article class="lane clients">
+            <h3>Client Applications</h3>
+            <div class="chip-row">
+              <span>Flutter Mobile</span>
+              <span>React / Next.js</span>
+              <span>PWA</span>
+              <span>Admin Portal</span>
+              <span>Tablet</span>
+              <span>Smart Devices</span>
+            </div>
+          </article>
+
+          <div class="flow-arrow" aria-hidden="true"></div>
+
+          <article class="lane edge">
+            <h3>CDN + WAF Layer</h3>
+            <p>CloudFront, Akamai, or Cloudflare with bot defense, TLS, caching, geo-routing, and request shielding.</p>
+          </article>
+
+          <div class="flow-arrow" aria-hidden="true"></div>
+
+          <article class="lane gateway">
+            <h3>API Gateway Layer</h3>
+            <p>Kong, AWS API Gateway, or Apigee handling OAuth2, rate limits, schema validation, request routing, and audit headers.</p>
+          </article>
+
+          <div class="flow-arrow" aria-hidden="true"></div>
+
+          <article class="lane mesh">
+            <h3>Service Mesh</h3>
+            <p>Istio or Linkerd for mTLS, retries, traffic splitting, service identity, tracing, and policy enforcement.</p>
+          </article>
+
+          <div class="service-plane" id="service-plane"></div>
+
+          <div class="flow-arrow" aria-hidden="true"></div>
+
+          <article class="lane streaming">
+            <h3>Event Streaming Layer</h3>
+            <p>Apache Kafka or AWS MSK supporting domain events, sagas, outbox publishing, stream processing, and replayable audit trails.</p>
+          </article>
+
+          <div class="flow-arrow" aria-hidden="true"></div>
+
+          <article class="lane data">
+            <h3>Data Layer</h3>
+            <div class="chip-row">
+              <span>PostgreSQL</span>
+              <span>MongoDB</span>
+              <span>Redis</span>
+              <span>OpenSearch</span>
+              <span>S3 Object Storage</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="services" class="view" aria-labelledby="services-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Domain-driven design</p>
+            <h2 id="services-title">Microservice Catalog</h2>
+          </div>
+          <label class="search-box">
+            <span>Filter</span>
+            <input id="service-filter" type="search" placeholder="Service, domain, or store">
+          </label>
+        </div>
+        <div class="service-catalog" id="service-catalog"></div>
+      </section>
+
+      <section id="operations" class="view" aria-labelledby="operations-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Production readiness</p>
+            <h2 id="operations-title">Security, Delivery, and Recovery</h2>
+          </div>
+          <div class="status-pill">DevSecOps baseline</div>
+        </div>
+
+        <div class="ops-grid">
+          <article class="ops-panel">
+            <h3>Mobile Architecture</h3>
+            <ul id="mobile-list"></ul>
+          </article>
+          <article class="ops-panel">
+            <h3>Security Controls</h3>
+            <ul id="security-list"></ul>
+          </article>
+          <article class="ops-panel">
+            <h3>Reliability Targets</h3>
+            <ul id="reliability-list"></ul>
+          </article>
+          <article class="ops-panel">
+            <h3>Delivery Pipeline</h3>
+            <ul id="pipeline-list"></ul>
+          </article>
+        </div>
+
+        <div class="timeline" id="event-timeline" aria-label="Order event flow"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
